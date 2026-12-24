@@ -1,0 +1,6 @@
+# installed packages, recreated by npm install
+node_modules/
+# secrets such as your database password
+.env
+# build output
+dist/
