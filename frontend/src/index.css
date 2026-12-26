@@ -1,1 +1,10 @@
-@import "tailwindcss"; /* loads all of Tailwind */
+@import "tailwindcss";/* the font import must stay above tailwindcss */
+
+/* creates classes such as bg-brand, text-ink, bg-lime-btn */
+@theme {
+  --font-sans: "Rubik", sans-serif;
+  --color-brand: #085550;
+  --color-ink: #123c35;
+  --color-page: #f4f6f3;
+  --color-lime-btn: #c0eb75;
+}

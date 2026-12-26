@@ -1,0 +1,56 @@
+import { useState } from "react";
+import { Navigate, useLocation, useNavigate } from "react-router";
+import { useFormik } from "formik";
+import api from "../services/api";
+import Input from "../components/common/Input";
+import Button from "../components/common/Button";
+import AuthLayout from "../components/layout/AuthLayout";
+import { otpSchema } from "../validation/authSchemas";
+
+function VerifyOtp() {
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+  const email = useLocation().state?.email; // sent by the signup page
+
+  const formik = useFormik({
+    initialValues: { otp: "" },
+    validationSchema: otpSchema,
+    onSubmit: async ({ otp }) => {
+      setError("");
+      try {
+        await api.post("/auth/verify-otp", { email, otp });
+        navigate("/login");
+      } catch (err) {
+        setError(err.response?.data?.message || "Something went wrong");
+      }
+    },
+  });
+
+  if (!email) return <Navigate to="/signup" replace />;
+
+  return (
+    <AuthLayout title="Verify email" cardTitle="Enter your OTP">
+      <form onSubmit={formik.handleSubmit} noValidate className="space-y-3">
+        <p className="text-sm text-gray-600">We sent a 6-digit code to {email}</p>
+
+        <Input
+          label="OTP"
+          {...formik.getFieldProps("otp")}
+          onChange={(e) => formik.setFieldValue("otp", e.target.value.replace(/\D/g, ""))}
+          error={formik.touched.otp && formik.errors.otp}
+          inputMode="numeric"
+          maxLength={6}
+          placeholder="Enter the 6-digit code"
+        />
+
+        {error && <p className="text-sm text-red-600">{error}</p>}
+
+        <Button type="submit" disabled={formik.isSubmitting}>
+          {formik.isSubmitting ? "Verifying..." : "Verify"}
+        </Button>
+      </form>
+    </AuthLayout>
+  );
+}
+
+export default VerifyOtp;
