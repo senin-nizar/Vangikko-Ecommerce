@@ -39,7 +39,7 @@ function Login() {
       <form onSubmit={formik.handleSubmit} noValidate className="space-y-3">
         <Input label="Email" type="email" placeholder="Enter your email" {...fieldProps("email")} />
         <Input label="Password" type="password" placeholder="Enter your password" {...fieldProps("password")} />
-
+        <Link to="/forgot-password" className="block text-right text-sm text-brand">Forgot password?</Link>
         {error && <p className="text-sm text-red-600">{error}</p>}
 
         <Button type="submit" disabled={formik.isSubmitting}>

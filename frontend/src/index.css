@@ -8,3 +8,9 @@
   --color-page: #f4f6f3;
   --color-lime-btn: #c0eb75;
 }
+/* creates the class "animate-page-in" */
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateX(24px); } /* faded, slightly right */
+  to   { opacity: 1; transform: translateX(0); }    /* final position */
+}

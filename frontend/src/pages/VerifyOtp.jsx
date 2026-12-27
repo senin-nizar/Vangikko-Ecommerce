@@ -10,7 +10,7 @@ import { otpSchema } from "../validation/authSchemas";
 function VerifyOtp() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
-  const email = useLocation().state?.email; // sent by the signup page
+  const { email, mode } = useLocation().state || {};
 
   const formik = useFormik({
     initialValues: { otp: "" },
@@ -18,8 +18,18 @@ function VerifyOtp() {
     onSubmit: async ({ otp }) => {
       setError("");
       try {
-        await api.post("/auth/verify-otp", { email, otp });
-        navigate("/login");
+        if (mode === "reset") {
+          const { data } = await api.post("/auth/verify-reset-otp", {
+            email,
+            otp,
+          });
+          navigate("/reset-password", {
+            state: { email, resetToken: data.resetToken },
+          });
+        } else {
+          await api.post("/auth/verify-otp", { email, otp });
+          navigate("/login");
+        }
       } catch (err) {
         setError(err.response?.data?.message || "Something went wrong");
       }
@@ -31,12 +41,16 @@ function VerifyOtp() {
   return (
     <AuthLayout title="Verify email" cardTitle="Enter your OTP">
       <form onSubmit={formik.handleSubmit} noValidate className="space-y-3">
-        <p className="text-sm text-gray-600">We sent a 6-digit code to {email}</p>
+        <p className="text-sm text-gray-600">
+          We sent a 6-digit code to {email}
+        </p>
 
         <Input
           label="OTP"
           {...formik.getFieldProps("otp")}
-          onChange={(e) => formik.setFieldValue("otp", e.target.value.replace(/\D/g, ""))}
+          onChange={(e) =>
+            formik.setFieldValue("otp", e.target.value.replace(/\D/g, ""))
+          }
           error={formik.touched.otp && formik.errors.otp}
           inputMode="numeric"
           maxLength={6}

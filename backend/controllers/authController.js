@@ -94,3 +94,63 @@ export const login = async (req, res) => {
     res.status(500).json({ message: "Login failed" });
   }
 };
+export const forgotPassword = async (req, res) => {
+  try{
+    const email = req.body.email?.trim().toLowerCase();
+    if(!email) return res.status(400).json({message: "Email is required"});
+    const user = await User.findOne({email, isVerified: true});
+    if(!user) return res.status(404).json({message: "No verified user found with this email"});
+    
+    const otp  = crypto.randomInt(100000, 1000000).toString();
+    user.otp = await bcrypt.hash(otp, 10);
+    user.otpExpires = new Date(Date.now() + 5 * 60 * 1000);
+    await user.save();
+    await sendOtpEmail(user.email, otp);
+    res.json({message: "OTP sent to your email for password reset"});
+  }
+  catch(error){
+    console.error(error.message);
+    res.status(500).json({message: "Failed to send OTP for password reset"});
+  }
+}
+export const verifyResetOtp = async (req, res) => {
+  try{
+    const { email, otp } = req.body || {};
+    const user = await User.findOne({email: email?.trim().toLowerCase()});
+
+    if(!user?.otp || !user?.otpExpires || user.otpExpires < new Date() || !(await bcrypt.compare(String(otp), user.otp))){
+      return res.status(400).json({message: "Invalid or expired OTP"});
+    }
+    const resetToken = crypto.randomBytes(32).toString("hex");
+    user.resetToken = await bcrypt.hash(resetToken, 10);
+    user.resetTokenExpires = new Date(Date.now() + 15 * 60 * 1000);
+    user.otp = undefined;
+    user.otpExpires = undefined;
+    await user.save();
+    res.status(200).json({ message: "OTP verified successfully" });
+  }
+  catch(error){
+    console.error(error.message);
+    res.status(500).json({message: "Failed to verify OTP for password reset"});
+  }
+}
+
+export const resetPassword = async (req, res) => {
+  try{
+    const { email, resetToken, newPassword } = req.body || {};
+    const user = await User.findOne({email: email?.trim().toLowerCase()});
+    if(!user?.resetToken || !user?.resetTokenExpires || user.resetTokenExpires < new Date() || !(await bcrypt.compare(resetToken, user.resetToken))){
+      return res.status(400).json({message: "Reset session expired or invalid, please request a new OTP"});
+    }
+  
+  user.password = await bcrypt.hash(newPassword, 10);
+  user.resetToken = undefined;
+  user.resetTokenExpires = undefined;
+  await user.save();
+  res.json({message: "Password reset successful, you can now login with your new password"});
+  }
+  catch(error){
+    console.error(error.message);
+    res.status(500).json({message: "Failed to reset password"});
+  }
+}

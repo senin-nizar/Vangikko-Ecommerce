@@ -22,3 +22,14 @@ export const loginSchema = yup.object({
   email: yup.string().trim().email("Enter a valid email").required("Email is required"),
   password: yup.string().required("Password is required"),
 });
+export const forgotSchema = yup.object({
+  email: yup.string().trim().email("Enter a valid email").required("Email is required"),
+});
+
+export const resetSchema = yup.object({
+  newPassword: yup.string().min(8, "Use at least 8 characters").required("Password is required"),
+  confirmPassword: yup
+    .string()
+    .oneOf([yup.ref("newPassword")], "Passwords don't match")
+    .required("Confirm your password"),
+});
