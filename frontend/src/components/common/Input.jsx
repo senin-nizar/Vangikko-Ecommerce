@@ -15,7 +15,7 @@ function Input({ label, type = "text", error, ...props }) {
           id={id}
           type={isPassword && show ? "text" : type}
           // extra right padding keeps text clear of the eye icon
-          className={`w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand focus:outline-none ${isPassword ? "pr-10" : ""}`}
+          className={`w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand focus:outline-none disabled:bg-gray-100 disabled:text-gray-500 ${isPassword ? "pr-10" : ""}`}
           {...props}
         />
 
@@ -32,6 +32,7 @@ function Input({ label, type = "text", error, ...props }) {
       </div>
 
       {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
+      
     </div>
   );
 }

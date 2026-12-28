@@ -1,6 +1,5 @@
 import * as yup from "yup";
 
-// the rules for the signup form
 export const signupSchema = yup.object({
   name: yup.string().trim().min(3, "Name needs at least 3 letters").required("Name is required"),
   email: yup.string().trim().email("Enter a valid email").required("Email is required"),
@@ -32,4 +31,18 @@ export const resetSchema = yup.object({
     .string()
     .oneOf([yup.ref("newPassword")], "Passwords don't match")
     .required("Confirm your password"),
+});
+export const profileSchema = yup.object({
+  name: yup.string().trim().required("Name is required"),
+  // ^$ allows an empty box
+  phone: yup.string().matches(/^(\d{10})?$/, "Enter a 10-digit number"),
+});
+export const addressSchema = yup.object({
+  label: yup.string().required(),
+  fullName: yup.string().trim().required("Name is required"),
+  phone: yup.string().matches(/^\d{10}$/, "Enter 10 digits").required("Phone is required"),
+  street: yup.string().trim().required("Street is required"),
+  city: yup.string().trim().required("City is required"),
+  state: yup.string().trim().required("State is required"),
+  pincode: yup.string().matches(/^\d{6}$/, "Enter 6 digits").required("Pincode is required"),
 });

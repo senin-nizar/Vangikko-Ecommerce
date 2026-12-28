@@ -4,6 +4,12 @@ import VerifyOtp from "./pages/VerifyOtp";
 import Login from "./pages/Login";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import AdminLogin from "./pages/AdminLogin";
+import ProtectedRoute from "./components/common/ProtectedRoute";
+import AccountLayout from "./components/layout/AccountLayout";
+import PersonalDetails from "./pages/Account/PersonalDetails";
+import MyAddresses from "./pages/Account/MyAddresses";
+import Overview from "./pages/Account/Overview"; 
 
 function App() {
   return (
@@ -13,10 +19,31 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
+
+      <Route element={<ProtectedRoute tokenKey="token" redirectTo="/login" />}>
+        <Route path="/" element={<h1 className="p-6 text-2xl">User home</h1>} />
+      </Route>
+
+      <Route path="/admin/login" element={<AdminLogin />} />
+
       <Route
-        path="/"
-        element={<h1 className="p-6 text-2xl">You're logged in</h1>}
-      />
+        element={
+          <ProtectedRoute tokenKey="adminToken" redirectTo="/admin/login" />
+        }
+      >
+        <Route
+          path="/admin"
+          element={<h1 className="p-6 text-2xl">Admin dashboard</h1>}
+        />
+      </Route>
+
+      <Route path="/account" element={<AccountLayout />}>
+        <Route index element={<Overview />} />{" "}
+        <Route path="details" element={<PersonalDetails />} />{" "}
+        <Route path="addresses" element={<MyAddresses />} />{" "}
+        <Route path="orders" element={<p>Coming soon</p>} />
+        <Route path="wallet" element={<p>Coming soon</p>} />
+      </Route>
     </Routes>
   );
 }
