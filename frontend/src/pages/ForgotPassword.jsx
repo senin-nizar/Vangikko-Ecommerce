@@ -7,6 +7,7 @@ import Button from "../components/common/Button";
 import AuthLayout from "../components/layout/AuthLayout";
 import { forgotSchema } from "../validation/authSchemas";
 import { fieldProps } from "../utils/fieldProps";
+import { toast } from "react-toastify";
 
 function ForgotPassword() {
   const [error, setError] = useState("");
@@ -19,6 +20,7 @@ function ForgotPassword() {
       setError("");
       try {
         await api.post("/auth/forgot-password", { email });
+        toast.success("OTP sent to your email");
         navigate("/verify-otp", { state: { email, mode: "reset" } });
       } catch (err) {
         setError(err.response?.data?.message || "Something went wrong");

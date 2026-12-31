@@ -36,6 +36,9 @@ export const addAddress = async (req, res) => {
     const user = await User.findById(req.user.id);
     if (!user) return res.status(404).json({ message: "User not found." });
     const address = user.addresses.create({ ...req.body, isDefault: false });
+    if (isDuplicate(user, address)) {
+      return res.status(409).json({ message: "This address is already saved" });
+    }
     user.addresses.push(address);
     if (user.addresses.length === 1 || req.body?.isDefault)
       makeDefault(user, address._id);
@@ -83,3 +86,17 @@ export const deleteAddress = async (req, res) => {
     res.status(400).json({ message: "Could not delete address" });
   }
 };
+const addressKey = (a) =>
+  ["fullName", "phone", "street", "city", "state", "pincode"]
+    .map((field) =>
+      String(a[field] || "")
+        .toLowerCase()
+        .replace(/[\s.,-]/g, ""),
+    )
+    .join("|");
+
+// is there another saved address with the same details?
+const isDuplicate = (user, address) =>
+  user.addresses.some(
+    (a) => !a._id.equals(address._id) && addressKey(a) === addressKey(address),
+  );

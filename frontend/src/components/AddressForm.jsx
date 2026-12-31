@@ -8,7 +8,6 @@ const fields = { fullName: "Full name", phone: "Phone", street: "Street", city: 
 
 function AddressForm({ address, onSave }) {
   const formik = useFormik({
-    // start with each field's saved value, or empty for a new address
     initialValues: {
       label: address?.label || "Home",
       ...Object.fromEntries(Object.keys(fields).map((key) => [key, address?.[key] || ""])),

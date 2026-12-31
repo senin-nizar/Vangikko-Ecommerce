@@ -3,26 +3,22 @@ import SectionCard from "../../components/common/SectionCard";
 import Input from "../../components/common/Input";
 
 function Overview() {
-  const { user } = useOutletContext(); // already loaded by AccountLayout
+  const { user } = useOutletContext();
 
-  // show the default address, or the first one if none is marked
   const address = user.addresses.find((a) => a.isDefault) || user.addresses[0];
 
-  // a small helper for the links on the card titles
   const cardLink = (to, text) => (
     <Link to={to} className="text-sm font-semibold text-brand">{text}</Link>
   );
 
   return (
-    // two columns on large screens: details on the left, wallet on the right
     <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
       <div className="space-y-6">
         <SectionCard title="Personal details" action={cardLink("/account/details", "Edit profile")}>
           <div className="grid gap-4 sm:grid-cols-2">
-            {/* readOnly = shown, but can't be typed in */}
-            <Input label="Full name" value={user.name} readOnly />
-            <Input label="Email address" value={user.email} readOnly />
-            <Input label="Phone number" value={user.phone || "Not added"} readOnly />
+            <Input label="Full name" value={user.name} readOnly disabled />
+            <Input label="Email address" value={user.email} readOnly disabled/>
+            <Input label="Phone number" value={user.phone || "Not added"} readOnly disabled />
           </div>
         </SectionCard>
 
@@ -50,7 +46,6 @@ function Overview() {
     </div>
   </div>
 
-  {/* bottom row: the top border draws the divider line */}
   <div className="flex items-center justify-between border-t border-white/20 bg-white/10 px-5 py-4">
     <p className="text-sm text-white/80">Balance</p>
     <p className="text-2xl font-bold">₹ 0.00</p>

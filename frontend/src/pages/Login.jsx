@@ -18,10 +18,9 @@ function Login() {
       setError("");
       try {
         const { data } = await api.post("/auth/login", values);
-        // localStorage survives a page refresh; it stores only strings
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
-        navigate("/");
+        navigate("/account");
       } catch (err) {
         setError(err.response?.data?.message || "Something went wrong");
       }
@@ -31,7 +30,7 @@ function Login() {
   const fieldProps = (name) => ({
     ...formik.getFieldProps(name),
     error: formik.touched[name] && formik.errors[name],
-    onFocus: () => formik.setFieldTouched(name, false, false), // hides the red text
+    onFocus: () => formik.setFieldTouched(name, false, false),
   });
 
   return (

@@ -1,4 +1,3 @@
-import { Link } from "react-router";
 import banner from "../../assets/bag.png";
 import Logo from "../common/Logo";
 
@@ -17,7 +16,7 @@ function AuthLayout({ title, cardTitle, children }) {
               className="h-full w-full object-cover object-bottom"
             />
             <h2 className="absolute left-8 top-6 max-w-64 text-2xl font-medium text-white">
-              Fresh food. A warm welcome.
+              From Farm to Home, Every Day.
             </h2>
           </div>
           <div className="rounded-2xl border border-gray-200 bg-white p-5 motion-safe:animate-page-in">

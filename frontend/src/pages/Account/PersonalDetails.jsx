@@ -7,9 +7,10 @@ import Button from "../../components/common/Button";
 import SectionCard from "../../components/common/SectionCard";
 import { profileSchema } from "../../validation/authSchemas";
 import { fieldProps } from "../../utils/fieldProps";
+import { toast } from "react-toastify";
 
 function PersonalDetails() {
-  const { user, setUser } = useOutletContext(); //whats this
+  const { user, setUser } = useOutletContext(); 
   const [message, setMessage] = useState("");
 
   const formik = useFormik({
@@ -20,15 +21,15 @@ function PersonalDetails() {
       try {
         await api.put("/user/profile", values);
         setUser({ ...user, ...values });
-        setMessage("Profile updated ✅");
+        toast.success("Profile updated successfully ✅");
       } catch (err) {
-        setMessage(err.response?.data?.message || "Something went wrong");
+        toast.error(err.response?.data?.message || "Something went wrong ❗");
       }
     },
   });
 
   return (
-    <SectionCard title="Personal details">
+    <SectionCard title="Manage Personal details ">
       <form onSubmit={formik.handleSubmit} noValidate className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <Input label="Full name" {...fieldProps(formik, "name")} />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router";
-import { CircleUserRound } from "lucide-react"; // the person-in-a-circle icon
+import { CircleUserRound } from "lucide-react";
 import api from "../../services/api";
 import Logo from "../common/Logo";
 

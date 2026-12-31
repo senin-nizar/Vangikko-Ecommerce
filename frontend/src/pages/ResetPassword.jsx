@@ -19,7 +19,7 @@ function ResetPassword() {
     onSubmit: async ({ newPassword }) => {
       setError("");
       try {
-        await api.post("/auth/reset-password", { email, newPassword });
+        await api.post("/auth/reset-password", { email, resetToken, newPassword });
         navigate("/login", { replace: true });
       } catch (err) {
         setError(err.response?.data?.message || "Something went wrong");

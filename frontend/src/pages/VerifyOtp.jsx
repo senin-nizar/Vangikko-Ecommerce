@@ -6,6 +6,9 @@ import Input from "../components/common/Input";
 import Button from "../components/common/Button";
 import AuthLayout from "../components/layout/AuthLayout";
 import { otpSchema } from "../validation/authSchemas";
+import { toast } from "react-toastify";
+
+
 
 function VerifyOtp() {
   const [error, setError] = useState("");
@@ -22,13 +25,15 @@ function VerifyOtp() {
           const { data } = await api.post("/auth/verify-reset-otp", {
             email,
             otp,
-          });
+          },toast.success("OTP verified successfully. You can now reset your password."));
+          
           navigate("/reset-password", {
             state: { email, resetToken: data.resetToken },
           });
         } else {
           await api.post("/auth/verify-otp", { email, otp });
           navigate("/login");
+          toast.success("Email verified successfully. You can now log in.");
         }
       } catch (err) {
         setError(err.response?.data?.message || "Something went wrong");
