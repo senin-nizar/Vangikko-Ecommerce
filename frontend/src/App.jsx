@@ -12,6 +12,8 @@ import PersonalDetails from "./pages/Account/PersonalDetails";
 import MyAddresses from "./pages/Account/MyAddresses";
 import Overview from "./pages/Account/Overview";
 import { ToastContainer } from "react-toastify";
+import AdminCategories from "./pages/Admin/AdminCategories";
+import AdminLayout from "./pages/Admin/AdminLayout";
 
 
 function App() {
@@ -39,10 +41,16 @@ function App() {
 
       <Route element={<PublicRoute tokenKey="adminToken" redirectTo="/admin" />}>
         <Route path="/admin/login" element={<AdminLogin />} />
+        
       </Route>
 
       <Route element={<ProtectedRoute tokenKey="adminToken" redirectTo="/admin/login" />}>
-      </Route>
+          <Route path="/admin" element={<AdminLayout />}>
+            {/* index = what shows at exactly /admin */}
+            <Route path="*" element={<p>Coming soon</p>} />
+            <Route path="categories" element={<AdminCategories />} />
+          </Route>
+        </Route>
     </Routes>
     <ToastContainer
       position="top-right"
